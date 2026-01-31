@@ -1,0 +1,68 @@
+<!-- <form method="post">
+    <input type="email" name="email" placeholder="Email" required>
+    <input type="password" name="password" placeholder="Password" required>
+    <button type="submit">Login</button>
+</form> -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login | AI Resume Analyzer</title>
+  <link href="assets/css/signup.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+
+<body>
+
+  
+<!-- Navbar -->
+<nav class="navbar">
+  <h2>AI Resume Analyzer</h2>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/signup">Signup</a>
+  </div>
+</nav>
+
+<!-- Signup Section -->
+<section class="signup-section">
+
+  <div class="signup-card">
+
+    <h3>Login Account</h3>
+    <p class="subtitle">Login as Student or HR</p>
+
+    <form method="post" on>
+      
+
+      <div class="input-group">
+        <i class="bi bi-envelope"></i>
+        <input type="email" name="email" placeholder="Email Address" required>
+      </div>
+
+      <div class="input-group">
+        <i class="bi bi-lock"></i>
+        <input type="password" name="password" placeholder="Password" required>
+      </div>
+
+      
+
+      <button type="submit" class="btn-signup">Login</button>
+    </form>
+
+    <p class="login-text">
+      If have not account? <a href="/signup">SignUp</a>
+    </p>
+
+  </div>
+</section>
+{% if msg %}
+<script>
+    alert("{{ msg }}");
+</script>
+{% endif %}
+</body>
+
+</html>

@@ -1,0 +1,143 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Signup | AI Resume Analyzer</title>
+  <link href="assets/css/signup.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+
+<body>
+<nav class="navbar">
+  <h2>AI Resume Analyzer</h2>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="#about">About</a>
+    <a href="/login">Login</a>
+  </div>
+</nav>
+
+<section class="signup-section">
+
+  <div class="signup-card">
+
+    <h3>Create Account</h3>
+    <p class="subtitle">Sign up as Student or HR</p>
+
+    <form  method="post">
+      <div class="input-group">
+        <i class="bi bi-person"></i>
+        <input type="text" name="name" placeholder="Full Name" required>
+      </div>
+
+      <div class="input-group">
+        <i class="bi bi-envelope"></i>
+        <input type="email" name="email" placeholder="Email Address" required>
+      </div>
+
+      <div class="input-group">
+        <i class="bi bi-lock"></i>
+        <input type="password" name="password" placeholder="Password" required>
+      </div>
+
+      <div class="input-group">
+        <i class="bi bi-people"></i>
+        <select name="role" required>
+          <option value="">Select Role</option>
+          <option value="student">Student</option>
+          <option value="hr">HR</option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn-signup">Sign Up</button>
+    </form>
+
+    <p class="login-text">
+      Already have an account? <a href="/login">Login</a>
+    </p>
+
+  </div>
+</section>
+
+</body>
+</html> -->
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Signup</title>
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="assets/css/signup.css" rel="stylesheet">
+
+</head>
+<body class="bg-light">
+  
+<nav class="navbar">
+  <h2>AI Resume Analyzer</h2>
+  <div class="nav-links">
+    <a href="/">Home</a>
+  </div>
+</nav>
+
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-5">
+      <div class="card shadow">
+        <div class="card-header text-center" style="background-color: rgb(91, 131, 131);">
+          <h4>Sign Up</h4>
+        </div>
+        <div class="card-body" style="background-color: rgb(163, 175, 175);">
+
+          <form action="/signup" method="post">
+            <div class="mb-3">
+              <label>Name</label>
+              <input type="text" name="name" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+              <label>Email</label>
+              <input type="email" name="email" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+              <label>Password</label>
+              <input type="password" name="password" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+              <label>Role</label>
+              <select name="role" class="form-control" required>
+                <option value="">Select Role</option>
+                <option value="student">Student</option>
+                <option value="hr">HR</option>
+              </select>
+            </div>
+
+            <button class="btn btn-success w-100">Create Account</button>
+          </form>
+
+        </div>
+        <div class="card-footer text-center" >
+          <small>Already have an account? <a href="/login">Login</a></small>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% if msg %}
+<script>
+    alert("{{ msg }}");
+</script>
+{% endif %}
+</body>
+</html>

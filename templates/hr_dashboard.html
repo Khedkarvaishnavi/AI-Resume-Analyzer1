@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Resume Analyzer - HR</title>
+    <link href="assets/css/style2.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="logo">🤖 AI Resume Analyzer</div>
+    <ul class="nav-links">
+        <li><a href="/login">Logout</a></li>
+    </ul>
+</nav>
+
+<div class="container">
+    <h1>AI Resume Analyzer</h1>
+    <p class="subtitle">Smart ATS Screening for HR Executives</p>
+
+    <form action="/analyze" method="post" enctype="multipart/form-data">
+
+        <label>📄 Paste Job Description</label>
+        <textarea name="jd_text"
+            placeholder="Enter job requirements, skills, experience..."
+            required></textarea>
+
+        <label>📂 Upload Resumes (PDF)</label>
+        <input type="file" name="resumes" multiple required>
+
+        <center>
+            <button type="submit">🚀 Analyze Resumes</button>
+        </center>
+
+    </form>
+</div>
+{% if msg %}
+<script>
+    alert("{{ msg }}");
+</script>
+{% endif %}
+</body>
+</html>

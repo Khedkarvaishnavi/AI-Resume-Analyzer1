@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Analysis Results</title>
+  <link href="assets/css/style3.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="container">
+    <h2>📊 Resume Analysis Results</h2>
+
+    {% for r in results %}
+    <div class="card">
+
+        <h3>Rank {{ loop.index }} - {{ r.name }}</h3>
+
+        <div class="circle" style="--value: {{ r.score }};">
+            <span>{{ r.score }}%</span>
+        </div>
+
+        {% if r.status == "Selected" %}
+            <span class="badge selected">Selected</span>
+        {% elif "Trainable" in r.status %}
+            <span class="badge trainable">Trainable</span>
+        {% else %}
+            <span class="badge rejected">Rejected</span>
+        {% endif %}
+
+        <h4>HR Summary</h4>
+        <pre class="summary">{{ r.summary }}</pre>
+
+    </div>
+    {% endfor %}
+
+    <center>
+        <a href="/hr"><button>⬅ Back to Dashboard</button></a>
+    </center>
+</div>
+
+</body>
+</html> 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

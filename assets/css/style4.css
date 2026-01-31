@@ -1,0 +1,264 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    /* background: url("/static/bg.jpg") no-repeat center center/cover; */
+    margin: 0;
+}
+
+/* Center container */
+.page-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 0;
+    gap: 30px;
+}
+
+/* Cards */
+.main-card {
+    width: 850px;
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+}
+
+/* Titles */
+.section-title {
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+/* Inputs */
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+/* Buttons */
+.primary-btn {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    background: #0d6efd;
+    color: white;
+    font-size: 15px;
+}
+
+.primary-btn.dark {
+    background: #212529;
+}
+
+/* PDF */
+.pdf-viewer {
+    width: 100%;
+    height: 400px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+
+/* Analysis */
+.analysis-box {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 10px;
+    white-space: pre-wrap;
+}
+
+/* Chat Answer — NO SCROLL */
+.answer-box {
+    background: #f1f3f5;
+    padding: 15px;
+    border-radius: 10px;
+    white-space: pre-wrap;
+    overflow: visible;   /* IMPORTANT */
+    min-height: 120px;
+}
+
+/* Score */
+.circle-container {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.circular-progress {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    position: relative;
+}
+
+.circular-progress::before {
+    content: "";
+    width: 110px;
+    height: 110px;
+    background: white;
+    border-radius: 50%;
+    position: absolute;
+    top: 20px;
+    left: 20px;
+}
+
+.progress-value {
+    position: absolute;
+    top: 55px;
+    left: 55px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.green {
+    background: conic-gradient(#28a745 calc(var(--value) * 1%), #e9ecef 0%);
+}
+.yellow {
+    background: conic-gradient(#ffc107 calc(var(--value) * 1%), #e9ecef 0%);
+}
+.red {
+    background: conic-gradient(#dc3545 calc(var(--value) * 1%), #e9ecef 0%);
+}
+
+
+
+
+.formatted {
+    font-size: 14.5px;
+    line-height: 1.8;
+    background: #ffffff;
+    padding: 20px;
+    border-left: 6px solid #0d6efd;
+}
+
+.formatted b {
+    font-size: 16px;
+    color: #0d6efd;
+}
+
+.formatted ul {
+    margin-left: 20px;
+}
+
+
+
+
+.formatted-chat {
+    font-size: 14.5px;
+    line-height: 1.8;
+    background: #ffffff;
+    padding: 20px;
+    border-left: 5px solid #198754;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+}
+
+.formatted-chat b {
+    color: #198754;
+    font-size: 15.5px;
+}
+
+.formatted-chat code {
+    display: block;
+    background: #f8f9fa;
+    padding: 10px;
+    border-radius: 6px;
+    margin-top: 8px;
+}
+
+
+
+textarea[name="job_description"] {
+    background-color: #ffffff;
+    box-shadow: inset 0 2px 6px rgba(0,0,0,0.05);
+}
+
+textarea {
+    width: 100%;
+    min-height: 180px;   /* INCREASE HEIGHT */
+    resize: vertical;   /* Allow user resize */
+    padding: 12px;
+    font-size: 14.5px;
+    border-radius: 8px;
+    border: 1px solid #ced4da;
+}
+
+
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    background: linear-gradient(135deg, #a4a4a5);
+}
+
+
+
+
+
+
+.custom-file {
+    width: 100%;
+    padding: 10px;
+    border: 2px dashed #0d6efd;
+    border-radius: 6px;
+    background-color: #f8f9fa;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+/* Style the "Choose File" button */
+.custom-file::file-selector-button {
+    background-color: #0d6efd;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    margin-right: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Hover effect */
+.custom-file::file-selector-button:hover {
+    background-color: #0b5ed7;
+}
+
+
+
+/* BLACK NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 30px;
+    background: #000000;          /* BLACK */
+    box-shadow: 0 2px 10px rgba(0,0,0,0.6);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 18px;
+    font-weight: 600;
+    color: #ffffff;               /* WHITE TEXT */
+}
+
+.nav-right {
+    display: flex;
+    gap: 20px;
+}
+
+.nav-link {
+    text-decoration: none;
+    font-weight: 500;
+    color: #ffffff;               /* WHITE LINKS */
+    transition: 0.3s;
+}
+
+.nav-link:hover {
+    color: #4a6cf7;               /* BLUE HOVER */
+}
+
+.logout {
+    color: #ff4d4d;               /* RED LOGOUT */
+}

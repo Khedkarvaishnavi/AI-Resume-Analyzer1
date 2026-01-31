@@ -1,0 +1,111 @@
+<head>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style1.css') }}">
+
+</head>
+
+<body>
+
+<div class="page-wrapper">
+
+    <!-- RESUME ANALYZER -->
+    <div class="card main-card">
+        <h4 class="section-title">📄 Resume Analyzer</h4>
+
+        <form method="POST" enctype="multipart/form-data">
+            <label>Upload Resume (PDF)</label>
+            <input type="file" name="resume" class="custom-file" required>
+
+            <label>Job Description</label>
+            <textarea name="job_description"
+                      placeholder="Paste job description here..."></textarea>
+
+            <button class="primary-btn">Analyze Resume</button>
+        </form>
+
+        {% if score is not none %}
+        <div class="text-center">
+            <h5>Resume Match Score</h5>
+            <div class="circle-container">
+                <div class="circular-progress
+                    {% if score >= 75 %}green
+                    {% elif score >= 40 %}yellow
+                    {% else %}red{% endif %}"
+                    style="--value: {{ score }};">
+                    <span class="progress-value">{{ score }}%</span>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        {% if pdf_file %}
+        <h5>Resume Preview</h5>
+        <iframe src="/uploads/{{ pdf_file }}" class="pdf-viewer"></iframe>
+        {% endif %}
+
+        {% if analysis %}
+        <h5>AI Resume Analysis</h5>
+        <!-- <pre class="analysis-box">{{ analysis }}</pre> -->
+         <div class="analysis-box formatted">
+         {{ analysis
+        | replace('SKILLS_PRESENT:', '🟢 <b>Skills Present</b><br>')
+        | replace('MISSING_SKILLS:', '<br>🔴 <b>Missing Skills</b><br>')
+        | replace('STRENGTHS:', '<br>💪 <b>Strengths</b><br>')
+        | replace('WEAKNESSES:', '<br>⚠️ <b>Weaknesses</b><br>')
+        | replace('COURSE_RECOMMENDATIONS:', '<br>🎓 <b>Course Recommendations</b><br>')
+        | replace('-', '•')
+        | safe
+        }}
+</div>
+        {% endif %}
+    </div>
+
+    <!-- CHATBOT -->
+    <div class="card main-card mt-4">
+        <h4 class="section-title">💬 Interview Preparation Chatbot</h4>
+
+        <input id="question"
+               placeholder="Ask interview question (e.g. What is Python?)">
+
+        <button onclick="askBot()" class="primary-btn dark">
+            Give Answer
+        </button>
+
+        <!-- NO SCROLL -->
+        <!-- <pre id="answer" class="answer-box">
+AI answer will appear here...
+        </pre> -->
+
+        <div id="answer" class="answer-box formatted-chat">
+✨ Ask an interview question to see the answer
+</div>
+    </div>
+
+</div>
+
+<script>
+function askBot() {
+    let q = document.getElementById("question").value;
+
+    fetch("/chat", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({question: q})
+    })
+    .then(res => res.json())
+    .then(data => {
+        let txt = data.answer;
+
+        txt = txt
+            .replace("TITLE:", "📌 <b>")
+            .replace("\n\nCONCISE_ANSWER:", "</b><br><br><b>📝 Concise Answer</b><br>")
+            .replace("\n\nKEY_POINTS:", "<br><b>🔑 Key Points</b><br>")
+            .replace(/\n\d+\./g, "<br>•")
+            .replace("\n\nEXAMPLE:", "<br><br><b>💡 Example</b><br>")
+            .replace("\n\nINTERVIEW_TIP:", "<br><br><b>🎯 Interview Tip</b><br>");
+
+        document.getElementById("answer").innerHTML = txt;
+    });
+}
+</script>
+
+</body>
